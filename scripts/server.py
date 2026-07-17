@@ -41,6 +41,50 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(204)
         self.end_headers()
 
+    def _method_not_allowed(self):
+        if self.path == "/send":
+            self.send_response(405)
+            self.send_header("Allow", "POST")
+            self.end_headers()
+        else:
+            self.send_error(404)
+
+    def do_GET(self):
+        if self.path == "/send":
+            self._method_not_allowed()
+        else:
+            super().do_GET()
+
+    def do_PUT(self):
+        if self.path == "/send":
+            self._method_not_allowed()
+        else:
+            super().do_PUT()
+
+    def do_DELETE(self):
+        if self.path == "/send":
+            self._method_not_allowed()
+        else:
+            super().do_DELETE()
+
+    def do_PATCH(self):
+        if self.path == "/send":
+            self._method_not_allowed()
+        else:
+            super().do_PATCH()
+
+    def do_HEAD(self):
+        if self.path == "/send":
+            self._method_not_allowed()
+        else:
+            super().do_HEAD()
+
+    def do_OPTIONS(self):
+        if self.path == "/send":
+            self._method_not_allowed()
+        else:
+            super().do_OPTIONS()
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
